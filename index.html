@@ -34,33 +34,122 @@
   </header>
 
   <main class="app-main">
-<div class="mobile-controls" aria-label="Directional controls">
-      <button type="button" class="dir-btn" data-dir="up" aria-label="Move up">↑</button>
-      <div class="dir-row">
-        <button type="button" class="dir-btn" data-dir="left" aria-label="Move left">←</button>
-        <button type="button" class="dir-btn" data-dir="down" aria-label="Move down">↓</button>
-        <button type="button" class="dir-btn" data-dir="right" aria-label="Move right">→</button>
-      </div>
-    </div>
-
-
-    <canvas id="game-canvas" width="600" height="600" aria-label="Snake game board"></canvas>
-
-
-    <div id="overlay" class="overlay" aria-live="polite">
-      <div class="overlay-card">
-        <h2 id="overlay-title">Snake</h2>
-        <p id="overlay-subtitle">Press Space or Tap to Start</p>
-
-
-        <div class="overlay-actions">
-          <button id="start-button" class="primary" type="button">Start</button>
-          <button id="restart-button" class="primary" type="button" style="display:none;">Restart</button>
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page page--active" aria-label="Game home screen">
+      <div class="home">
+        <div class="logo-block">
+          <div class="logo" aria-hidden="true">
+            <span class="logo-orb"></span>
+            <span class="logo-text">SNAKE</span>
+          </div>
+          <p class="logo-tagline">Neon reflex • Indie arcade classic</p>
         </div>
 
-        <p class="overlay-hint">Use arrow keys (or WASD) to move.</p>
+        <div class="home-content">
+          <div class="home-grid" role="navigation" aria-label="Main menu">
+            <button id="btn-start" class="menu-tile menu-tile--primary" type="button">
+              <span class="tile-title">Start Game</span>
+              <span class="tile-sub">Fresh run</span>
+            </button>
+            <button id="btn-continue" class="menu-tile" type="button" title="Continue paused run">
+              <span class="tile-title">Continue</span>
+              <span class="tile-sub">Resume if paused</span>
+            </button>
+            <button id="btn-high-scores" class="menu-tile" type="button">
+              <span class="tile-title">High Scores</span>
+              <span class="tile-sub">Top 10</span>
+            </button>
+            <button id="btn-settings" class="menu-tile" type="button">
+              <span class="tile-title">Settings</span>
+              <span class="tile-sub">Theme &amp; options</span>
+            </button>
+            <button id="btn-how" class="menu-tile" type="button">
+              <span class="tile-title">How to Play</span>
+              <span class="tile-sub">Controls &amp; tips</span>
+            </button>
+            <button id="btn-achievements" class="menu-tile" type="button">
+              <span class="tile-title">Achievements</span>
+              <span class="tile-sub">Progress</span>
+            </button>
+            <button id="btn-statistics" class="menu-tile" type="button">
+              <span class="tile-title">Statistics</span>
+              <span class="tile-sub">Your performance</span>
+            </button>
+
+            <button id="btn-about" class="menu-tile" type="button">
+              <span class="tile-title">About</span>
+              <span class="tile-sub">Version &amp; story</span>
+            </button>
+            <button id="btn-exit" class="menu-tile menu-tile--danger" type="button">
+              <span class="tile-title">Exit</span>
+              <span class="tile-sub">Back to menu</span>
+            </button>
+          </div>
+
+          <div id="home-panel" class="panel" role="dialog" aria-modal="true" aria-label="Home details" aria-hidden="true">
+
+            <div class="panel-header">
+              <div class="panel-title" id="home-panel-title">High Scores</div>
+              <button id="panel-close" class="panel-close" type="button" aria-label="Close panel">✕</button>
+            </div>
+            <div class="panel-body" id="home-panel-body"></div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- GAME PAGE -->
+    <section id="page-game" class="page" aria-label="Game">
+      <div class="mobile-controls" aria-label="Directional controls">
+        <!-- Virtual joystick -->
+        <div class="joystick" aria-label="Virtual joystick" role="application">
+          <div class="joystick-base" aria-hidden="true">
+            <div class="joystick-thumb" id="joy-thumb" aria-hidden="true"></div>
+          </div>
+          <div class="joystick-hint" aria-hidden="true">Drag</div>
+        </div>
+
+        <!-- Touch buttons (fallback) -->
+        <div class="dir-touch" aria-label="Touch arrow buttons">
+          <button type="button" class="dir-btn dir-btn--up" data-dir="up" aria-label="Move up">↑</button>
+          <div class="dir-row">
+            <button type="button" class="dir-btn" data-dir="left" aria-label="Move left">←</button>
+            <button type="button" class="dir-btn" data-dir="down" aria-label="Move down">↓</button>
+            <button type="button" class="dir-btn" data-dir="right" aria-label="Move right">→</button>
+          </div>
+        </div>
+      </div>
+
+
+      <canvas id="game-canvas" width="600" height="600" aria-label="Snake game board"></canvas>
+
+      <!-- Loading screen -->
+      <div id="loading" class="overlay is-hidden" role="status" aria-live="polite">
+        <div class="overlay-card overlay-card--loading">
+          <h2 class="loading-title">Preparing…</h2>
+          <p class="loading-subtitle">Calibrating the grid and warming up the neon.</p>
+          <div class="loading-bar" aria-hidden="true">
+            <div class="loading-bar__fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause menu + Start + Game over share the overlay-card -->
+      <div id="overlay" class="overlay" aria-live="polite">
+        <div class="overlay-card">
+          <h2 id="overlay-title">Snake</h2>
+          <p id="overlay-subtitle">Press Space or Tap to Start</p>
+
+          <div class="overlay-actions">
+            <button id="start-button" class="primary" type="button">Start</button>
+            <button id="resume-button" class="primary" type="button" style="display:none;">Resume</button>
+            <button id="restart-button" class="primary" type="button" style="display:none;">Restart</button>
+          </div>
+
+          <p class="overlay-hint" id="overlay-hint">Use arrow keys (or WASD) to move.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script defer src="./script.js"></script>

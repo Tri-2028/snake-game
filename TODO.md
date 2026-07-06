@@ -1,13 +1,12 @@
-- [x] Replace placeholder Snake loop in script.js with core game logic
-- [x] Implement grid-based movement (25x25), snake length 3 centered
-- [x] Add controls (Arrow keys + WASD), prevent direct reverse
-- [x] Implement random food spawning not on snake body
-- [x] Implement scoring (+10 per food) and high score persistence (snakeHighScore)
-- [x] Implement speed increase when score crosses multiples of 50
-- [x] Implement wall + self collision game over
-- [x] Implement Spacebar pause/resume
-- [x] Add mobile swipe controls + on-screen directional buttons on <600px screens
+- [x] Add Statistics tile/button on Home page
 
+- [ ] Add run-history persistence in localStorage (snakeRunStats)
 
+- [ ] Track per-run stats: duration, foods collected, golden foods, power-ups used
+- [ ] Push run record on endGame()
+- [ ] Compute dashboard aggregates from stored runs
+- [ ] Implement animated charts (no external libraries)
+- [ ] Add Statistics panel rendering into home panel system
 
+- [ ] Manual test: start/lose games, open Statistics, verify numbers + animations
 
